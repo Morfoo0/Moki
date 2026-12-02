@@ -18,6 +18,8 @@ var _rng := RandomNumberGenerator.new()
 var _continue_requested: bool = false
 var _last_pressed: int = -1
 var _pulse: Tween
+## La lección se terminó (el mapa del mundo lo usa para que Moki celebre).
+var _finished: bool = false
 
 @onready var _guide: MokiGuide = %MokiGuide
 @onready var _title: Label = %Title
@@ -180,6 +182,7 @@ func _on_activity_finished(result: Dictionary, line: DialogueLine) -> void:
 
 func _on_lesson_finished(summary: Dictionary) -> void:
 	EducationProgress.record_lesson(level, summary)
+	_finished = true
 	if _view != null:
 		_view.queue_free()
 		_view = null
@@ -193,4 +196,7 @@ func _on_lesson_finished(summary: Dictionary) -> void:
 
 func _go_to_map() -> void:
 	Narrator.stop()
-	SceneManager.change_scene(ScenePaths.LEVEL_MAP, {"world_id": world.id})
+	var params: Dictionary = {"world_id": world.id}
+	if _finished:
+		params["completed_level"] = level.id
+	SceneManager.change_scene(ScenePaths.LEVEL_MAP, params)

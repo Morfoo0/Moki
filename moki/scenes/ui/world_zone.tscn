@@ -1,0 +1,64 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/world_map/world_zone.gd" id="1_zone"]
+[ext_resource type="Script" path="res://scripts/ui/world_map/progress_dots.gd" id="2_dots"]
+[ext_resource type="Script" path="res://scripts/ui/menu_icon.gd" id="3_icon"]
+
+[sub_resource type="StyleBoxFlat" id="Lock_badge"]
+bg_color = Color(1, 0.957, 0.878, 0.95)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.478, 0.318, 0.192, 1)
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
+corner_detail = 12
+shadow_color = Color(0.353, 0.227, 0.133, 0.25)
+shadow_size = 3
+shadow_offset = Vector2(0, 3)
+
+[node name="WorldZone" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_zone")
+
+[node name="ProgressDots" type="Control" parent="."]
+visible = false
+custom_minimum_size = Vector2(92, 22)
+layout_mode = 1
+anchors_preset = 0
+offset_right = 92.0
+offset_bottom = 22.0
+mouse_filter = 2
+script = ExtResource("2_dots")
+
+[node name="Lock" type="Panel" parent="."]
+visible = false
+custom_minimum_size = Vector2(60, 60)
+layout_mode = 1
+anchors_preset = 0
+offset_right = 60.0
+offset_bottom = 60.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Lock_badge")
+
+[node name="Icon" type="Control" parent="Lock"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 12.0
+offset_top = 11.0
+offset_right = -12.0
+offset_bottom = -13.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("3_icon")
+shape = 2
+color = Color(0.478, 0.318, 0.192, 1)
+detail_color = Color(1, 0.957, 0.878, 1)
+stroke = 0.12

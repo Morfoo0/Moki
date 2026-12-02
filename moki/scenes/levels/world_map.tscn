@@ -1,7 +1,31 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene load_steps=8 format=3]
 
-[ext_resource type="PackedScene" path="res://scenes/ui/big_button.tscn" id="1_button"]
+[ext_resource type="Theme" path="res://assets/ui/main_menu_theme.tres" id="1_theme"]
 [ext_resource type="Script" path="res://scripts/ui/world_map.gd" id="2_map"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/world_map/world_map_bg.png" id="3_bg"]
+[ext_resource type="PackedScene" path="res://scenes/ui/world_zone.tscn" id="4_zone"]
+[ext_resource type="Script" path="res://scripts/ui/world_map/map_hotspot.gd" id="5_hotspot"]
+[ext_resource type="Script" path="res://scripts/ui/world_map/hint_bubble.gd" id="6_bubble"]
+
+[sub_resource type="StyleBoxFlat" id="Bubble_panel"]
+content_margin_left = 22.0
+content_margin_top = 10.0
+content_margin_right = 22.0
+content_margin_bottom = 12.0
+bg_color = Color(1, 0.957, 0.878, 0.97)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.604, 0.42, 0.271, 1)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+corner_detail = 12
+shadow_color = Color(0.353, 0.227, 0.133, 0.25)
+shadow_size = 4
+shadow_offset = Vector2(0, 4)
 
 [node name="WorldMap" type="Control"]
 layout_mode = 3
@@ -10,9 +34,10 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("1_theme")
 script = ExtResource("2_map")
 
-[node name="Background" type="ColorRect" parent="."]
+[node name="Letterbox" type="ColorRect" parent="."]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -20,37 +45,112 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-color = Color(0.72, 0.9, 1, 1)
+color = Color(0.94, 0.89, 0.79, 1)
 
-[node name="Content" type="VBoxContainer" parent="."]
+[node name="MapFrame" type="AspectRatioContainer" parent="."]
 layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/separation = 32
-alignment = 1
+mouse_filter = 2
+ratio = 1.7768
 
-[node name="Title" type="Label" parent="Content"]
+[node name="Map" type="Control" parent="MapFrame"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.15, 0.3, 0.5, 1)
-theme_override_font_sizes/font_size = 72
-text = "Mundos"
-horizontal_alignment = 1
+mouse_filter = 2
 
-[node name="Worlds" type="GridContainer" parent="Content"]
+[node name="Illustration" type="TextureRect" parent="MapFrame/Map"]
 unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 4
-theme_override_constants/h_separation = 24
-theme_override_constants/v_separation = 24
-columns = 3
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("3_bg")
+expand_mode = 1
 
-[node name="BackButton" parent="Content" instance=ExtResource("1_button")]
+[node name="Zones" type="Control" parent="MapFrame/Map"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Zone_letters" parent="MapFrame/Map/Zones" instance=ExtResource("4_zone")]
+layout_mode = 1
+anchor_left = 0.1
+anchor_top = 0.15
+anchor_right = 0.38
+anchor_bottom = 0.44
+world_id = &"letters"
+dots_position = Vector2(0.545, 0.31)
+
+[node name="Zone_numbers" parent="MapFrame/Map/Zones" instance=ExtResource("4_zone")]
+layout_mode = 1
+anchor_left = 0.51
+anchor_top = 0.16
+anchor_right = 0.77
+anchor_bottom = 0.45
+world_id = &"numbers"
+dots_position = Vector2(0.557, 0.27)
+
+[node name="Zone_shapes" parent="MapFrame/Map/Zones" instance=ExtResource("4_zone")]
+layout_mode = 1
+anchor_left = 0.17
+anchor_top = 0.46
+anchor_right = 0.4
+anchor_bottom = 0.72
+world_id = &"shapes"
+dots_position = Vector2(0.539, 0.28)
+
+[node name="Zone_combination" parent="MapFrame/Map/Zones" instance=ExtResource("4_zone")]
+layout_mode = 1
+anchor_left = 0.44
+anchor_top = 0.54
+anchor_right = 0.68
+anchor_bottom = 0.81
+world_id = &"combination"
+dots_position = Vector2(0.489, 0.27)
+
+[node name="Zone_review" parent="MapFrame/Map/Zones" instance=ExtResource("4_zone")]
+layout_mode = 1
+anchor_left = 0.76
+anchor_top = 0.45
+anchor_right = 0.99
+anchor_bottom = 0.81
+world_id = &"review"
+dots_position = Vector2(0.474, 0.31)
+lock_position = Vector2(0.5, 0.6)
+
+[node name="BackHotspot" type="Control" parent="MapFrame/Map"]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_left = 0.02
+anchor_top = 0.03
+anchor_right = 0.1
+anchor_bottom = 0.15
+script = ExtResource("5_hotspot")
+press_scale = 1.1
+feather = 0.2
+
+[node name="HintBubble" type="PanelContainer" parent="MapFrame/Map"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Bubble_panel")
+script = ExtResource("6_bubble")
+
+[node name="Label" type="Label" parent="MapFrame/Map/HintBubble"]
 layout_mode = 2
-size_flags_horizontal = 4
-text = "Volver"
-target_scene = "res://scenes/home/home_v2.tscn"
+theme_override_font_sizes/font_size = 30
+horizontal_alignment = 1

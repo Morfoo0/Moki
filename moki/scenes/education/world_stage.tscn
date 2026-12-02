@@ -1,0 +1,276 @@
+[gd_scene load_steps=16 format=3]
+
+[ext_resource type="Theme" path="res://assets/ui/main_menu_theme.tres" id="1_theme"]
+[ext_resource type="Script" path="res://scripts/ui/world_stage/world_stage.gd" id="2_stage"]
+[ext_resource type="Script" path="res://scripts/ui/world_stage/station_path.gd" id="3_path"]
+[ext_resource type="Script" path="res://scripts/characters/moki_stage.gd" id="4_moki_stage"]
+[ext_resource type="PackedScene" path="res://scenes/characters/moki.tscn" id="5_moki"]
+[ext_resource type="PackedScene" path="res://scenes/ui/big_button.tscn" id="6_button"]
+[ext_resource type="Script" path="res://scripts/ui/menu_icon.gd" id="7_icon"]
+
+[sub_resource type="StyleBoxFlat" id="Sign_wood"]
+content_margin_left = 36.0
+content_margin_top = 10.0
+content_margin_right = 40.0
+content_margin_bottom = 14.0
+bg_color = Color(0.89, 0.75, 0.55, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 7
+border_color = Color(0.6, 0.42, 0.27, 1)
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
+corner_detail = 12
+shadow_color = Color(0.3, 0.22, 0.1, 0.25)
+shadow_size = 6
+shadow_offset = Vector2(0, 6)
+
+[sub_resource type="StyleBoxFlat" id="Board_wood"]
+content_margin_left = 28.0
+content_margin_top = 12.0
+content_margin_right = 28.0
+content_margin_bottom = 14.0
+bg_color = Color(0.96, 0.89, 0.74, 0.97)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 6
+border_color = Color(0.66, 0.48, 0.31, 1)
+corner_radius_top_left = 26
+corner_radius_top_right = 26
+corner_radius_bottom_right = 26
+corner_radius_bottom_left = 26
+corner_detail = 12
+shadow_color = Color(0.3, 0.22, 0.1, 0.22)
+shadow_size = 5
+shadow_offset = Vector2(0, 5)
+
+[sub_resource type="StyleBoxFlat" id="Back_normal"]
+bg_color = Color(0.74, 0.55, 0.36, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 7
+border_color = Color(0.55, 0.38, 0.24, 1)
+corner_radius_top_left = 28
+corner_radius_top_right = 28
+corner_radius_bottom_right = 28
+corner_radius_bottom_left = 28
+corner_detail = 12
+shadow_color = Color(0.3, 0.22, 0.1, 0.25)
+shadow_size = 5
+shadow_offset = Vector2(0, 5)
+
+[sub_resource type="StyleBoxFlat" id="Back_hover"]
+bg_color = Color(0.8, 0.61, 0.41, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 7
+border_color = Color(0.55, 0.38, 0.24, 1)
+corner_radius_top_left = 28
+corner_radius_top_right = 28
+corner_radius_bottom_right = 28
+corner_radius_bottom_left = 28
+corner_detail = 12
+shadow_color = Color(0.3, 0.22, 0.1, 0.25)
+shadow_size = 5
+shadow_offset = Vector2(0, 5)
+
+[sub_resource type="StyleBoxFlat" id="Back_pressed"]
+bg_color = Color(0.66, 0.48, 0.31, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.55, 0.38, 0.24, 1)
+corner_radius_top_left = 28
+corner_radius_top_right = 28
+corner_radius_bottom_right = 28
+corner_radius_bottom_left = 28
+corner_detail = 12
+
+[sub_resource type="StyleBoxEmpty" id="Back_focus"]
+
+[node name="WorldStage" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_theme")
+script = ExtResource("2_stage")
+
+[node name="BackdropSlot" type="Control" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="SafeArea" type="AspectRatioContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+ratio = 1.7778
+
+[node name="Frame" type="Control" parent="SafeArea"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="DecorationSlot" type="Control" parent="SafeArea/Frame"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="StationPath" type="Control" parent="SafeArea/Frame"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("3_path")
+path_y = 0.66
+
+[node name="Stations" type="Control" parent="SafeArea/Frame"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="TitleSign" type="PanelContainer" parent="SafeArea/Frame"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -270.0
+offset_top = 20.0
+offset_right = 270.0
+offset_bottom = 116.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Sign_wood")
+
+[node name="Row" type="HBoxContainer" parent="SafeArea/Frame/TitleSign"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 18
+alignment = 1
+
+[node name="SignIcon" type="TextureRect" parent="SafeArea/Frame/TitleSign/Row"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(72, 64)
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TitleLabel" type="Label" parent="SafeArea/Frame/TitleSign/Row"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 56
+text = "Mundo"
+vertical_alignment = 1
+
+[node name="MokiStage" type="Control" parent="SafeArea/Frame" node_paths=PackedStringArray("moki")]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -250.0
+offset_right = 250.0
+grow_vertical = 0
+script = ExtResource("4_moki_stage")
+moki = NodePath("Moki")
+bottom_margin = 14.0
+
+[node name="Moki" parent="SafeArea/Frame/MokiStage" instance=ExtResource("5_moki")]
+unique_name_in_owner = true
+
+[node name="WelcomeBoard" type="PanelContainer" parent="SafeArea/Frame"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(520, 0)
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -260.0
+offset_top = -128.0
+offset_right = 260.0
+offset_bottom = -24.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Board_wood")
+
+[node name="BoardText" type="Label" parent="SafeArea/Frame/WelcomeBoard"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "¡Hola!"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="BackButton" parent="SafeArea/Frame" instance=ExtResource("6_button")]
+custom_minimum_size = Vector2(126, 96)
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -150.0
+offset_top = -120.0
+offset_right = -24.0
+offset_bottom = -24.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_styles/normal = SubResource("Back_normal")
+theme_override_styles/hover = SubResource("Back_hover")
+theme_override_styles/pressed = SubResource("Back_pressed")
+theme_override_styles/focus = SubResource("Back_focus")
+text = ""
+target_scene = "res://scenes/levels/world_map.tscn"
+
+[node name="Icon" type="Control" parent="SafeArea/Frame/BackButton"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 26.0
+offset_top = 14.0
+offset_right = -26.0
+offset_bottom = -18.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("7_icon")
+shape = 3
+color = Color(1, 0.957, 0.878, 1)
+stroke = 0.14

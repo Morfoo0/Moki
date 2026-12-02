@@ -14,3 +14,5 @@ extends Resource
 @export var levels: Array[LevelDefinition] = []
 ## Niveles previstos aún no creados (se muestran como "Próximamente").
 @export var upcoming_levels: PackedStringArray = []
+## Aspecto del escenario de selección de lecciones. Vacío = lista sencilla de botones.
+@export var stage_theme: WorldStageTheme

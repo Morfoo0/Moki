@@ -7,6 +7,7 @@
 [ext_resource type="Resource" path="res://resources/education/levels/letters_i.tres" id="5_lti"]
 [ext_resource type="Resource" path="res://resources/education/levels/letters_o.tres" id="6_lto"]
 [ext_resource type="Resource" path="res://resources/education/levels/letters_u.tres" id="7_ltu"]
+[ext_resource type="Resource" path="res://resources/education/world_themes/letters_stage.tres" id="8_stage"]
 
 [resource]
 script = ExtResource("3_2v77k")
@@ -16,3 +17,4 @@ color = Color(0.9098039, 0.3647059, 0.24705882, 1)
 unlocked_by_default = true
 levels = Array[ExtResource("1_wbe1l")]([ExtResource("2_i02od"), ExtResource("4_lte"), ExtResource("5_lti"), ExtResource("6_lto"), ExtResource("7_ltu")])
 upcoming_levels = PackedStringArray()
+stage_theme = ExtResource("8_stage")

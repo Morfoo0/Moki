@@ -123,7 +123,7 @@ func say(line: DialogueLine) -> void:
 	current_line = line
 	_text.text = line.text
 	set_expression(line.mood)
-	_start_talking(Moki.talk_time(line.text))
+	_start_talking(Narrator.duration_of(line))
 	var color: Color = KIND_COLORS.get(line.kind, BUBBLE_COLOR)
 	_bubble_style.bg_color = color
 	_tail.fill = color
@@ -139,8 +139,8 @@ func say_text(text: String, kind: DialogueLine.Kind = DialogueLine.Kind.EXPLANAT
 
 func replay() -> void:
 	if current_line != null:
-		Narrator.speak(current_line)
-		_start_talking(Moki.talk_time(current_line.text))
+		Narrator.speak(current_line, true)
+		_start_talking(Narrator.duration_of(current_line))
 		_pop()
 
 

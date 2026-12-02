@@ -1,0 +1,214 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/world_stage/lesson_station.gd" id="1_station"]
+[ext_resource type="Script" path="res://scripts/ui/world_map/progress_dots.gd" id="2_dots"]
+[ext_resource type="Script" path="res://scripts/ui/menu_icon.gd" id="3_icon"]
+
+[sub_resource type="StyleBoxFlat" id="Back_wood"]
+bg_color = Color(0.93, 0.82, 0.64, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.66, 0.48, 0.31, 1)
+corner_radius_top_left = 77
+corner_radius_top_right = 77
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+corner_detail = 16
+
+[sub_resource type="StyleBoxFlat" id="Base_stump"]
+bg_color = Color(0.74, 0.55, 0.36, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 6
+border_color = Color(0.55, 0.38, 0.24, 1)
+corner_radius_top_left = 40
+corner_radius_top_right = 40
+corner_radius_bottom_right = 40
+corner_radius_bottom_left = 40
+corner_detail = 16
+shadow_color = Color(0.3, 0.22, 0.1, 0.25)
+shadow_size = 6
+shadow_offset = Vector2(0, 6)
+
+[sub_resource type="StyleBoxFlat" id="Plaque_wood"]
+bg_color = Color(0.88, 0.73, 0.52, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.6, 0.42, 0.27, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+corner_detail = 10
+shadow_color = Color(0.3, 0.22, 0.1, 0.2)
+shadow_size = 3
+shadow_offset = Vector2(0, 3)
+
+[sub_resource type="StyleBoxFlat" id="Ribbon_green"]
+bg_color = Color(0.49, 0.64, 0.38, 1)
+border_width_left = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.36, 0.48, 0.27, 1)
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+corner_detail = 6
+
+[sub_resource type="StyleBoxFlat" id="Lock_badge"]
+bg_color = Color(1, 0.957, 0.878, 0.96)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.478, 0.318, 0.192, 1)
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
+corner_detail = 12
+shadow_color = Color(0.353, 0.227, 0.133, 0.25)
+shadow_size = 3
+shadow_offset = Vector2(0, 3)
+
+[node name="LessonStation" type="Control"]
+custom_minimum_size = Vector2(190, 270)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 190.0
+offset_bottom = 270.0
+script = ExtResource("1_station")
+
+[node name="Glow" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -40.0
+offset_top = -10.0
+offset_right = 40.0
+offset_bottom = 30.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+
+[node name="Body" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Back" type="Panel" parent="Body"]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 36.0
+offset_right = 172.0
+offset_bottom = 214.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Back_wood")
+
+[node name="Letter" type="Label" parent="Body"]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 58.0
+offset_right = 172.0
+offset_bottom = 200.0
+theme_override_colors/font_outline_color = Color(1, 0.97, 0.9, 1)
+theme_override_constants/outline_size = 14
+theme_override_font_sizes/font_size = 110
+text = "A"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Prop" type="TextureRect" parent="Body"]
+layout_mode = 0
+offset_left = 120.0
+offset_top = 138.0
+offset_right = 180.0
+offset_bottom = 198.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Ribbon" type="Panel" parent="Body"]
+layout_mode = 0
+offset_left = 140.0
+offset_top = 40.0
+offset_right = 158.0
+offset_bottom = 96.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Ribbon_green")
+
+[node name="Plaque" type="PanelContainer" parent="Body"]
+layout_mode = 0
+offset_left = 62.0
+offset_top = 8.0
+offset_right = 128.0
+offset_bottom = 62.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Plaque_wood")
+
+[node name="Number" type="Label" parent="Body/Plaque"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 34
+text = "1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Base" type="Panel" parent="Body"]
+layout_mode = 0
+offset_top = 196.0
+offset_right = 190.0
+offset_bottom = 266.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Base_stump")
+
+[node name="Stars" type="Control" parent="Body"]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 216.0
+offset_right = 150.0
+offset_bottom = 248.0
+mouse_filter = 2
+script = ExtResource("2_dots")
+total = 3
+fill_color = Color(0.96, 0.74, 0.26, 1)
+empty_color = Color(0.62, 0.47, 0.32, 1)
+pill_color = Color(0.6, 0.43, 0.27, 0.55)
+star_shape = true
+
+[node name="Lock" type="Panel" parent="Body"]
+visible = false
+layout_mode = 0
+offset_left = 67.0
+offset_top = 102.0
+offset_right = 123.0
+offset_bottom = 158.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Lock_badge")
+
+[node name="Icon" type="Control" parent="Body/Lock"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 11.0
+offset_top = 10.0
+offset_right = -11.0
+offset_bottom = -12.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("3_icon")
+shape = 2
+color = Color(0.478, 0.318, 0.192, 1)
+detail_color = Color(1, 0.957, 0.878, 1)
+stroke = 0.12
