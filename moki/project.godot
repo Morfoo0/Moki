@@ -27,6 +27,7 @@ NeedsManager="*res://scripts/progression/needs_manager.gd"
 Inventory="*res://scripts/progression/inventory.gd"
 EducationProgress="*res://scripts/education/education_progress.gd"
 Narrator="*res://scripts/education/narrator.gd"
+AmbientAudio="*res://scripts/audio/ambient_audio.gd"
 
 [display]
 

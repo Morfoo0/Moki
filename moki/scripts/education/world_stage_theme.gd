@@ -17,6 +17,9 @@ extends Resource
 @export_multiline var greeting: String = ""
 
 @export_group("Escenario")
+## Sonido ambiental del mundo (escenario y lecciones). Vacío = el de por
+## defecto de AmbientAudio.
+@export var ambience: Ambience
 ## Fondo a pantalla completa (escena con un Control raíz).
 @export var backdrop: PackedScene
 ## Decoración dentro del área 16:9, detrás de las estaciones.

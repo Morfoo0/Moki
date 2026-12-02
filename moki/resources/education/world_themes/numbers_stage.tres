@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="WorldStageTheme" load_steps=10 format=3]
+[gd_resource type="Resource" script_class="WorldStageTheme" load_steps=11 format=3]
 
 [ext_resource type="Script" path="res://scripts/education/world_stage_theme.gd" id="1_theme"]
 [ext_resource type="PackedScene" path="res://scenes/education/stage/forest_backdrop.tscn" id="2_backdrop"]
@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" path="res://assets/characters/room/toys/block_green.png" id="7_prop"]
 [ext_resource type="Texture2D" path="res://assets/characters/room/toys/ring_stacker.png" id="8_prop"]
 [ext_resource type="Texture2D" path="res://assets/characters/room/toys/block_castle.png" id="9_prop"]
+[ext_resource type="Resource" path="res://resources/audio/ambience/bosque.tres" id="20_amb"]
 
 [resource]
 script = ExtResource("1_theme")
@@ -17,6 +18,7 @@ sign_icon = ExtResource("4_icon")
 greeting = "¡Contemos juntos con Moki!"
 backdrop = ExtResource("2_backdrop")
 decorations = ExtResource("3_decor")
+ambience = ExtResource("20_amb")
 station_positions = PackedVector2Array(0.12, 0.47, 0.31, 0.47, 0.5, 0.47, 0.69, 0.47, 0.88, 0.47)
 station_colors = PackedColorArray(0.91, 0.36, 0.25, 1, 0.18, 0.5, 0.82, 1, 0.88, 0.59, 0.11, 1, 0.24, 0.61, 0.31, 1, 0.56, 0.36, 0.78, 1)
 station_props = Array[Texture2D]([ExtResource("5_prop"), ExtResource("6_prop"), ExtResource("7_prop"), ExtResource("8_prop"), ExtResource("9_prop")])

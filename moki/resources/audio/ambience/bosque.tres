@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="Ambience" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/audio/ambience.gd" id="1_ambience"]
+[ext_resource type="AudioStream" path="res://assets/audio/ambience/bosque.ogg" id="2_stream"]
+
+[resource]
+script = ExtResource("1_ambience")
+stream = ExtResource("2_stream")
+volume_db = -14.0
