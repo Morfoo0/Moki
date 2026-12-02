@@ -10,7 +10,7 @@ enum Action { NONE, FEED, REST }
 ## Sobre qué se usa.
 enum Target { MOKI, ROOM }
 ## Icono provisional dibujado por código mientras no exista arte (ver PlaceholderIcon).
-enum Placeholder { NONE, APPLE, BANANA, COOKIE, MOON, SUN }
+enum Placeholder { NONE, APPLE, BANANA, COOKIE, MOON, SUN, BURGER }
 
 @export var id: StringName = &""
 @export var display_name: String = ""
