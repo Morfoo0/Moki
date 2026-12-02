@@ -18,6 +18,14 @@ const RELEASE_TIME: float = 0.22
 const LOCKED_TINT: Color = Color(0.86, 0.82, 0.76)
 const LOCKED_LETTER: Color = Color(0.62, 0.55, 0.48)
 const GLOW_COLOR: Color = Color(1.0, 0.93, 0.7)
+## Espacio libre a los lados de la letra al ajustar su tamaño.
+const LETTER_MARGIN: float = 44.0
+## Tamaño relativo de un símbolo de varios caracteres (deja sitio al objeto).
+const MULTI_SYMBOL_SCALE: float = 0.68
+## Figura de la estación: proporción de rectángulo y óvalo, tamaño y margen.
+const SHAPE_ASPECT: float = 1.6
+const SHAPE_SCALE: float = 0.8
+const SHAPE_MARGIN: float = 0.12
 
 var level: LevelDefinition
 var state: LevelStatus.State = LevelStatus.State.LOCKED
@@ -25,6 +33,10 @@ var state: LevelStatus.State = LevelStatus.State.LOCKED
 var _held: bool = false
 var _body_tween: Tween
 var _glow_tween: Tween
+## Tamaño de la letra definido en la escena (antes de ajustarlo al símbolo).
+var _letter_font_size: int = 0
+## Figura dibujada (solo si la estación la usa; se crea al necesitarla).
+var _shape: ShapeDrawing
 
 @onready var _glow: TextureRect = $Glow
 @onready var _body: Control = $Body
@@ -41,6 +53,7 @@ var _glow_tween: Tween
 
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_STOP
+	_letter_font_size = _letter.get_theme_font_size("font_size")
 	_glow.texture = MapHotspot.make_glow_texture()
 	_glow.modulate = Color(GLOW_COLOR, 0.0)
 	resized.connect(_update_pivots)
@@ -54,10 +67,20 @@ func setup(definition: LevelDefinition, number: int, color: Color, stage_theme: 
 	state = LevelStatus.of(level)
 	var locked: bool = state == LevelStatus.State.LOCKED
 	var bank := level.content as ContentBank
+	var index: int = number - 1
 	_number.text = str(number)
-	_letter.text = bank.target if bank != null else str(number)
-	_letter.add_theme_color_override("font_color", LOCKED_LETTER if locked else color)
-	_prop.texture = _prop_texture(bank)
+	var symbol: String = bank.station_symbol() if bank != null else str(number)
+	var shape: int = bank.station_shape() if bank != null else -1
+	if stage_theme != null:
+		symbol = stage_theme.station_symbol(index, symbol)
+		shape = stage_theme.station_shape(index, shape)
+	var tint: Color = LOCKED_LETTER if locked else color
+	_letter.text = symbol
+	_fit_letter()
+	_letter.add_theme_color_override("font_color", tint)
+	_show_shape(shape if symbol.is_empty() else -1, tint)
+	var themed_prop: Texture2D = stage_theme.station_prop(index) if stage_theme != null else null
+	_prop.texture = themed_prop if themed_prop != null else _prop_texture(bank)
 	_prop.modulate.a = 0.45 if locked else 1.0
 	_body.modulate = LOCKED_TINT if locked else Color.WHITE
 	_lock.visible = locked
@@ -156,6 +179,42 @@ func _update_pivots() -> void:
 	# El cuerpo se escala desde la base (como si se apoyara en el suelo).
 	_body.pivot_offset = Vector2(size.x / 2.0, size.y)
 	_stars.pivot_offset = _stars.size / 2.0
+
+
+## Figura dibujada en lugar de la letra (Mundo de Figuras). -1 = ninguna.
+## Ocupa el área de la letra y reutiliza la geometría de las actividades.
+func _show_shape(shape: int, tint: Color) -> void:
+	if shape < 0:
+		if _shape != null:
+			_shape.visible = false
+		return
+	if _shape == null:
+		_shape = ShapeDrawing.new()
+		_shape.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_body.add_child(_shape)
+		_body.move_child(_shape, _letter.get_index() + 1)
+	_shape.position = Vector2(_letter.offset_left, _letter.offset_top)
+	_shape.size = Vector2(_letter.offset_right - _letter.offset_left, _letter.offset_bottom - _letter.offset_top)
+	var aspect: float = SHAPE_ASPECT if shape == ShapeGeometry.Shape.RECTANGLE or shape == ShapeGeometry.Shape.OVAL else 1.0
+	_shape.setup(CardData.shape_card(shape, tint, 0, aspect, 0.0, SHAPE_SCALE), SHAPE_MARGIN)
+	_shape.visible = true
+
+
+## Un símbolo de varios caracteres (p. ej. "9 10") se achica para caber en la
+## tabla y sube para no quedar tapado por el objeto de la estación.
+func _fit_letter() -> void:
+	var font_size: int = _letter_font_size
+	var several: bool = _letter.text.length() > 1
+	if several:
+		var font: Font = _letter.get_theme_font("font")
+		var width: float = font.get_string_size(_letter.text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x
+		# Ancho de diseño (offsets de la escena): en setup() aún no hay layout.
+		var available: float = (_letter.offset_right - _letter.offset_left) - LETTER_MARGIN
+		font_size = floori(font_size * MULTI_SYMBOL_SCALE)
+		if available > 0.0 and width * MULTI_SYMBOL_SCALE > available:
+			font_size = floori(_letter_font_size * available / width)
+	_letter.add_theme_font_size_override("font_size", font_size)
+	_letter.vertical_alignment = VERTICAL_ALIGNMENT_TOP if several else VERTICAL_ALIGNMENT_CENTER
 
 
 ## Primer dibujo real de una palabra de la lección (p. ej. ábaco para la A).

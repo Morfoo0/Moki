@@ -46,6 +46,11 @@ const CHALLENGE_TEMPLATES: Array[StringName] = [
 	&"cb_tap_n_shapes", &"cb_sort_symbols3", &"sh_scene", &"num_sequence", &"cb_word_vowel",
 ]
 
+## Frases de introducción según el perfil (extra_intro).
+const INTRO_NO_DATA: String = "Hoy jugaremos con un poco de todo. ¡Así sabré qué juegos te gustan más!"
+const INTRO_STRONG: String = "¡Ya sabes muchísimo! Hoy te traigo retos en lugares nuevos."
+const INTRO_PRACTICE: String = "Hoy vamos a jugar otra vez con %s: ¡practicar nos hace crecer!"
+
 @export var focus: Focus = Focus.ALL
 
 var _needs: Dictionary = {}
@@ -177,15 +182,28 @@ func extra_intro() -> Array[DialogueLine]:
 	candidates.sort_custom(func(a: Array, b: Array) -> bool: return a[0] > b[0])
 	var text: String
 	if not any_data:
-		text = "Hoy jugaremos con un poco de todo. ¡Así sabré qué juegos te gustan más!"
+		text = INTRO_NO_DATA
 	elif candidates.is_empty():
-		text = "¡Ya sabes muchísimo! Hoy te traigo retos en lugares nuevos."
+		text = INTRO_STRONG
 	else:
 		var names: PackedStringArray = []
 		for pair: Array in candidates.slice(0, 2):
 			names.append(_concept_name(pair[1]))
-		text = "Hoy vamos a jugar otra vez con %s: ¡practicar nos hace crecer!" % " y ".join(names)
+		text = INTRO_PRACTICE % " y ".join(names)
 	return [DialogueLine.make(text, DialogueLine.Kind.TIP, Moki.Mood.HAPPY)]
+
+
+## Todas las frases que extra_intro() puede decir con este banco (para el guion
+## de voz): las fijas y la de práctica con uno o dos conceptos en cualquier orden.
+func all_intro_texts() -> PackedStringArray:
+	var result := PackedStringArray([INTRO_NO_DATA, INTRO_STRONG])
+	var concepts: Array[StringName] = _relevant_concepts()
+	for first: StringName in concepts:
+		result.append(INTRO_PRACTICE % _concept_name(first))
+		for second: StringName in concepts:
+			if second != first:
+				result.append(INTRO_PRACTICE % (_concept_name(first) + " y " + _concept_name(second)))
+	return result
 
 
 func _relevant_concepts() -> Array[StringName]:

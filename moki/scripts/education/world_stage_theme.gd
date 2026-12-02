@@ -26,6 +26,15 @@ extends Resource
 @export var station_positions: PackedVector2Array = []
 ## Color de la letra o símbolo principal de cada estación, en orden de nivel.
 @export var station_colors: PackedColorArray = []
+## Objeto característico de cada estación, en orden de nivel. Vacío (o null)
+## = el primer dibujo de una palabra de la lección.
+@export var station_props: Array[Texture2D] = []
+## Símbolo de cada estación cuando el banco de la lección no basta (p. ej.
+## lecciones que combinan varios mundos), en orden de nivel. Vacío = el del banco.
+@export var station_symbols: PackedStringArray = []
+## Figura (ShapeGeometry.Shape) de cada estación, para las que no tienen
+## símbolo, en orden de nivel. -1 = la del banco.
+@export var station_shapes: PackedInt32Array = []
 
 @export_group("Estilos")
 @export var sign_style: StyleBox
@@ -39,6 +48,24 @@ func station_position(index: int, count: int) -> Vector2:
 	if index < station_positions.size():
 		return station_positions[index]
 	return Vector2((index + 0.5) / maxf(1.0, count), 0.5)
+
+
+func station_prop(index: int) -> Texture2D:
+	if index >= 0 and index < station_props.size():
+		return station_props[index]
+	return null
+
+
+func station_symbol(index: int, fallback: String) -> String:
+	if index >= 0 and index < station_symbols.size() and not station_symbols[index].is_empty():
+		return station_symbols[index]
+	return fallback
+
+
+func station_shape(index: int, fallback: int) -> int:
+	if index >= 0 and index < station_shapes.size() and station_shapes[index] >= 0:
+		return station_shapes[index]
+	return fallback
 
 
 func station_color(index: int) -> Color:

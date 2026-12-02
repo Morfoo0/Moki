@@ -75,6 +75,18 @@ func resolve_for(_template: ActivityTemplate, _rng: RandomNumberGenerator) -> Co
 	return self
 
 
+## Símbolo principal que muestra la estación de la lección en el escenario del
+## mundo (la letra; otros bancos lo sobrescriben).
+func station_symbol() -> String:
+	return target
+
+
+## Figura (ShapeGeometry.Shape) que dibuja la estación cuando no hay símbolo.
+## -1 = ninguna.
+func station_shape() -> int:
+	return -1
+
+
 ## Antes de una lección: necesidades de práctica por concepto
 ## (EducationProgress.concept_need). Por defecto no se usan (solo Repaso).
 func prepare(_needs: Dictionary) -> void:

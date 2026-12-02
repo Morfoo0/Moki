@@ -24,6 +24,9 @@ const MASTERY_MIN_LESSONS: int = 2
 const MIN_EVIDENCE: int = 4
 ## Necesidad que se asume sin datos suficientes: neutra (ni fácil ni difícil).
 const NEUTRAL_NEED: float = 0.5
+## TEMPORAL (revisión de diseños): true desbloquea todos los mundos y niveles
+## sin modificar el progreso guardado. Volver a false antes de publicar.
+const DEBUG_UNLOCK_ALL: bool = true
 
 var catalog: EducationCatalog
 
@@ -61,11 +64,11 @@ func reset() -> void:
 # --- Consulta ------------------------------------------------------------------
 
 func is_world_unlocked(world_id: StringName) -> bool:
-	return _data["unlocked_worlds"].has(String(world_id))
+	return DEBUG_UNLOCK_ALL or _data["unlocked_worlds"].has(String(world_id))
 
 
 func is_level_unlocked(level_id: StringName) -> bool:
-	return _data["unlocked_levels"].has(String(level_id))
+	return DEBUG_UNLOCK_ALL or _data["unlocked_levels"].has(String(level_id))
 
 
 func times_completed(level_id: StringName) -> int:

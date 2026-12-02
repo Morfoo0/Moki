@@ -8,6 +8,8 @@
 [ext_resource type="Resource" path="res://resources/education/levels/combo_mixed.tres" id="6_lvl"]
 [ext_resource type="Resource" path="res://resources/education/levels/combo_challenge.tres" id="7_lvl"]
 
+[ext_resource type="Resource" path="res://resources/education/world_themes/combination_stage.tres" id="8_stage"]
+
 [resource]
 script = ExtResource("2_ch5cc")
 id = &"combination"
@@ -16,3 +18,4 @@ color = Color(0.5568628, 0.35686275, 0.78431374, 1)
 unlocked_after_level = &"shapes_oval"
 levels = Array[ExtResource("1_e6tkp")]([ExtResource("3_lvl"), ExtResource("4_lvl"), ExtResource("5_lvl"), ExtResource("6_lvl"), ExtResource("7_lvl")])
 upcoming_levels = PackedStringArray()
+stage_theme = ExtResource("8_stage")

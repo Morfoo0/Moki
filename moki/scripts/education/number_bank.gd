@@ -77,6 +77,14 @@ static func name_of(value: int) -> String:
 	return NAMES[value] if value >= 0 and value < NAMES.size() else str(value)
 
 
+## La estación muestra los números nuevos de la lección (p. ej. "1 2").
+func station_symbol() -> String:
+	var parts := PackedStringArray()
+	for value: int in numbers:
+		parts.append(str(value))
+	return " ".join(parts)
+
+
 ## El número que trabaja una actividad: los nuevos casi siempre; a veces uno
 ## de repaso. Con dificultad baja se prefiere el más pequeño de los nuevos.
 func pick_target(rng: RandomNumberGenerator, difficulty: int) -> int:

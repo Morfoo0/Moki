@@ -8,6 +8,8 @@
 [ext_resource type="Resource" path="res://resources/education/levels/shapes_rectangle.tres" id="6_lvl"]
 [ext_resource type="Resource" path="res://resources/education/levels/shapes_oval.tres" id="7_lvl"]
 
+[ext_resource type="Resource" path="res://resources/education/world_themes/shapes_stage.tres" id="8_stage"]
+
 [resource]
 script = ExtResource("2_7fala")
 id = &"shapes"
@@ -16,3 +18,4 @@ color = Color(0.24313726, 0.60784316, 0.30980393, 1)
 unlocked_after_level = &"numbers_9_10"
 levels = Array[ExtResource("1_j60iq")]([ExtResource("3_lvl"), ExtResource("4_lvl"), ExtResource("5_lvl"), ExtResource("6_lvl"), ExtResource("7_lvl")])
 upcoming_levels = PackedStringArray()
+stage_theme = ExtResource("8_stage")

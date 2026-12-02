@@ -31,7 +31,21 @@ python -m venv %LOCALAPPDATA%\moki-tools\venv
 ```
 Descarga las voces (`.onnx` y `.onnx.json`) de https://huggingface.co/rhasspy/piper-voices en `%LOCALAPPDATA%\moki-tools\voices\`.
 
-## Generar la voz
+## Voz generada en una web (frase por frase)
+1. **Exportar el guion:** ejecuta `tools/voice_script_exporter.tscn` (F6 en el editor, o `Godot --headless --path . tools/voice_script_exporter.tscn`). Escribe:
+   - `frases_moki.csv` (para Excel): número, prioridad, contexto, frase y nombre de archivo sugerido.
+   - `voice_numbered.tsv`: la misma lista con la clave de cada frase.
+   - Los números se conservan entre exportaciones; las frases nuevas van al final.
+2. **Generar:** copia cada frase tal cual en la web y guarda el audio con su número (`0001.mp3`, `Moki 0001.mp3`...). Empieza por la prioridad **alta**:
+   - **alta:** introducciones, cierres, felicitaciones y mapas;
+   - **media:** instrucciones;
+   - **baja:** pistas y variantes de Repaso.
+3. **Importar:** `python tools/import_voice.py "<carpeta de descargas>" --dry-run` y luego sin `--dry-run`. Copia cada audio a `resources/education/voice/<clave>.<ext>`, reemplaza el audio anterior de esa frase y avisa de lo que falta.
+4. Abre el proyecto en Godot para que importe los audios nuevos.
+
+**El texto debe ser exacto:** si cambia una frase en el juego, cambia su clave y ese audio deja de sonar. Vuelve a exportar y genera las frases nuevas (aparecen al final de la lista).
+
+## Generar la voz con Piper
 1. **Exportar el guion:** abre `tools/voice_script_exporter.tscn` y ejecútala con **F6**. Se crea `docs/voice/voice_script.tsv`.
 2. **Probar con pocas frases:** `python tools/generate_voice.py --contains "letra A" --limit 10`
 3. **Generar todo:** `python tools/generate_voice.py`. Las frases que ya tienen audio se omiten; con `--force` se regeneran.

@@ -1,0 +1,56 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/world_stage/forest_decorations.gd" id="1_decor"]
+[ext_resource type="Texture2D" path="res://assets/characters/room/toys/block_green.png" id="2_rect"]
+[ext_resource type="Texture2D" path="res://assets/characters/room/toys/cube_blue.png" id="3_cube"]
+[ext_resource type="Texture2D" path="res://assets/characters/room/toys/prism_yellow.png" id="4_prism"]
+
+[node name="ShapesDecorations" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_decor")
+
+[node name="ShapeBlocks" type="Control" parent="."]
+layout_mode = 1
+anchor_left = 0.72
+anchor_top = 0.8
+anchor_right = 0.8
+anchor_bottom = 0.92
+mouse_filter = 2
+
+[node name="Rectangle" type="TextureRect" parent="ShapeBlocks"]
+layout_mode = 1
+anchor_top = 0.62
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture = ExtResource("2_rect")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Cube" type="TextureRect" parent="ShapeBlocks"]
+layout_mode = 1
+anchor_left = 0.04
+anchor_top = 0.12
+anchor_right = 0.5
+anchor_bottom = 0.66
+mouse_filter = 2
+texture = ExtResource("3_cube")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Prism" type="TextureRect" parent="ShapeBlocks"]
+layout_mode = 1
+anchor_left = 0.52
+anchor_top = 0.14
+anchor_right = 0.96
+anchor_bottom = 0.66
+mouse_filter = 2
+texture = ExtResource("4_prism")
+expand_mode = 1
+stretch_mode = 5

@@ -54,6 +54,15 @@ static func name_of(shape: int) -> String:
 	return NAMES[shape]
 
 
+## La estación dibuja la figura nueva de la lección (sin texto).
+func station_symbol() -> String:
+	return ""
+
+
+func station_shape() -> int:
+	return shapes[0] if not shapes.is_empty() else -1
+
+
 ## Pesos opcionales por figura (Repaso). Vacío = el reparto de siempre.
 var target_weights: Dictionary = {}
 

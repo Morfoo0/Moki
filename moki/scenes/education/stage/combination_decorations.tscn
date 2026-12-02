@@ -1,0 +1,56 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/world_stage/forest_decorations.gd" id="1_decor"]
+[ext_resource type="Texture2D" path="res://assets/characters/room/books/books_shelf.png" id="2_books"]
+[ext_resource type="Texture2D" path="res://assets/characters/room/toys/abacus.png" id="3_abacus"]
+[ext_resource type="Texture2D" path="res://assets/characters/room/toys/prism_yellow.png" id="4_prism"]
+
+[node name="CombinationDecorations" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_decor")
+
+[node name="Mix" type="Control" parent="."]
+layout_mode = 1
+anchor_left = 0.71
+anchor_top = 0.8
+anchor_right = 0.82
+anchor_bottom = 0.92
+mouse_filter = 2
+
+[node name="Books" type="TextureRect" parent="Mix"]
+layout_mode = 1
+anchor_top = 0.15
+anchor_right = 0.36
+anchor_bottom = 1.0
+mouse_filter = 2
+texture = ExtResource("2_books")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Abacus" type="TextureRect" parent="Mix"]
+layout_mode = 1
+anchor_left = 0.34
+anchor_top = 0.35
+anchor_right = 0.76
+anchor_bottom = 1.0
+mouse_filter = 2
+texture = ExtResource("3_abacus")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Prism" type="TextureRect" parent="Mix"]
+layout_mode = 1
+anchor_left = 0.76
+anchor_top = 0.55
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture = ExtResource("4_prism")
+expand_mode = 1
+stretch_mode = 5
